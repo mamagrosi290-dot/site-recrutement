@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recrutement Modérateur Discord</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #000000, #001f3f);
+    color: white;
+}
+
+/* CENTRAGE */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+}
+
+/* CONTAINER */
+.container {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 0 25px #00ccff;
+}
+
+/* TITRE */
+h1 {
+    text-align: center;
+    color: #00ccff;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+p {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+/* INPUTS */
+input, textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #111;
+    color: white;
+    font-size: 14px;
+}
+
+/* Empêche zoom iPhone */
+input, textarea {
+    font-size: 16px;
+}
+
+textarea {
+    resize: none;
+    height: 80px;
+}
+
+/* BOUTON */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #00ccff;
+    border: none;
+    border-radius: 10px;
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0099cc;
+}
+
+/* MOBILE OPTI */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 20px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="container">
+
+    <h1>Recrutement Modérateur Discord</h1>
+    <p>Rejoins notre équipe et participe à la gestion d’une communauté active.</p>
+
+    <input type="text" id="pseudo" placeholder="Ajoutez votre pseudo Discord">
+    <input type="number" id="age" placeholder="Quel est ton âge ?">
+    <input type="text" id="heures" placeholder="Heures disponibles / jour ?">
+    <textarea id="experience" placeholder="Expérience modérateur ?"></textarea>
+    <textarea id="motivation" placeholder="Motivation ?"></textarea>
+    <textarea id="apport" placeholder="Que vas-tu apporter au serveur ?"></textarea>
+
+    <button onclick="sendToDiscord()">Envoyer</button>
+
+</div>
+</div>
+
+<script>
+function sendToDiscord() {
+
+    const webhookURL = "https://discordapp.com/api/webhooks/1500974078385983609/UU9wjphijNDVikjqv5_cCL1UP2my1TaWkagj49Y2eMizg1rMpSVFNlaU1Ls22neVxWQ_";
+
+    const data = {
+        content:
+        "**Nouvelle candidature Modérateur**\n\n" +
+        "👤 Pseudo: " + document.getElementById("pseudo").value + "\n" +
+        "🎂 Âge: " + document.getElementById("age").value + "\n" +
+        "⏰ Heures: " + document.getElementById("heures").value + "\n" +
+        "🛠 Expérience: " + document.getElementById("experience").value + "\n" +
+        "🔥 Motivation: " + document.getElementById("motivation").value + "\n" +
+        "💡 Apport: " + document.getElementById("apport").value
+    };
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(() => {
+        alert("Candidature envoyée !");
+    })
+    .catch(() => {
+        alert("Erreur lors de l'envoi.");
+    });
+}
+</script>
+
+</body>
+</html>
